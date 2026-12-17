@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">CA</span><span>{{ app_name }}</span></a>
+    <nav>
+      <a class="nav-item active" href="#dashboard">Dashboard</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI CALL INTELLIGENCE</p>
+        <h1>Call Analysis Dashboard</h1>
+      </div>
+      <label class="upload-button" for="audio-file">Upload recording</label>
+    </header>
+
+    <section id="dashboard" class="upload-panel">
+      <input id="audio-file" type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.flac,.aac,.wma,.webm">
+      <div id="drop-zone" class="drop-zone">
+        <div class="upload-icon">↑</div>
+        <h2>Upload a call recording</h2>
+        <p>MP3, WAV, M4A, FLAC, OGG or any AssemblyAI-supported audio format</p>
+        <button id="browse-button" type="button">Choose file</button>
+      </div>
+      <div id="upload-status" class="upload-status" hidden></div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-icon">⌁</div>
+      <h2>No analysis selected</h2>
+      <p>Upload a recording to generate transcript and call intelligence.</p>
+    </section>
+
+    <section id="analysis" class="analysis" hidden>
+      <div class="analysis-heading">
+        <div>
+          <p class="eyebrow">LATEST ANALYSIS</p>
+          <h2 id="analysis-title"></h2>
+        </div>
+        <span id="status-badge" class="status-badge">Processing</span>
+      </div>
+      <div id="processing" class="processing" hidden>
+        <div class="spinner"></div>
+        <p id="processing-text">Transcribing your call...</p>
+      </div>
+      <div id="dashboard-content" hidden>
+        <div id="metrics" class="metrics"></div>
+        <div class="grid">
+          <article class="card span-2">
+            <h3>Executive Summary</h3>
+            <p id="summary"></p>
+          </article>
+          <article class="card">
+            <h3>Overall Sentiment</h3>
+            <div id="sentiment"></div>
+          </article>
+          <article class="card">
+            <h3>Key Topics</h3>
+            <div id="topics"></div>
+          </article>
+          <article class="card span-2">
+            <h3>Action Items</h3>
+            <div id="actions"></div>
+          </article>
+          <article class="card span-2">
+            <h3>Risks & Mitigation</h3>
+            <div id="risks"></div>
+          </article>
+          <article class="card">
+            <h3>Next Steps</h3>
+            <div id="next-steps"></div>
+          </article>
+          <article class="card span-3">
+            <h3>Coaching Opportunities</h3>
+            <div id="coaching"></div>
+          </article>
+          <article class="card span-3">
+            <h3>Full Transcript</h3>
+            <pre id="transcript" class="transcript"></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
